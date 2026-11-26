@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "697347859819",
+    "project_id": "libertytogether-49659",
+    "storage_bucket": "libertytogether-49659.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:697347859819:android:beac2fa1b9a5050161582e",
+        "android_client_info": {
+          "package_name": "com.example.libertytogether"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2rByvIY0J6UIV9kR2noDBqlJj7xun_Sg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
