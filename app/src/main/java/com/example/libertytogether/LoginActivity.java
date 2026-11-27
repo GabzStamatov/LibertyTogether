@@ -5,6 +5,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import android.util.Patterns;
 import com.google.firebase.auth.FirebaseAuth;
+import android.content.Intent;
 
 import android.os.Bundle;
 
@@ -67,6 +68,15 @@ public class LoginActivity extends AppCompatActivity {
                         }
 
                     });
+        });
+
+        // Register button listener
+        registerButton.setOnClickListener(v -> {
+
+            // Open the registration activity
+            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
+            startActivity(intent);
+
         });
 
 
