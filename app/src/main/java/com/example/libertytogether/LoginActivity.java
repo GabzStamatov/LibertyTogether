@@ -15,6 +15,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.DatabaseReference;
+
 public class LoginActivity extends AppCompatActivity {
 
     @Override
@@ -25,6 +28,13 @@ public class LoginActivity extends AppCompatActivity {
 
         // Initialise Firebase Authentication
         FirebaseAuth auth = FirebaseAuth.getInstance();
+
+        // Connect to Realtime Database
+        FirebaseDatabase database = FirebaseDatabase.getInstance(
+                "https://libertytogether-49659-default-rtdb.europe-west1.firebasedatabase.app");
+
+        // Reference the Users node
+        DatabaseReference usersRef = database.getReference("Users");
 
         // Connect input fields
         EditText emailInput = findViewById(R.id.editEmail);
@@ -59,9 +69,49 @@ public class LoginActivity extends AppCompatActivity {
             auth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
 
-                        if (task.isSuccessful()) {
-                            Toast.makeText(this, "Login successful",
-                                    Toast.LENGTH_SHORT).show();
+                        if (task.isSuccessful() && auth.getCurrentUser() != null) {
+
+                            // Retrieve the user's UID
+                            String uid = auth.getCurrentUser().getUid();
+
+                            // Retrieve the user's role
+                            usersRef.child(uid).child("role").get()
+                                    .addOnCompleteListener(roleTask -> {
+
+                                        if (roleTask.isSuccessful()) {
+
+                                            String role = roleTask.getResult()
+                                                    .getValue(String.class);
+
+                                            // Navigate based on the user's role
+                                            if ("admin".equals(role)) {
+
+                                                Intent intent = new Intent(LoginActivity.this, AdminActivity.class);
+                                                startActivity(intent);
+                                                finish();
+
+                                            } else if ("user".equals(role)) {
+
+                                                Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+                                                startActivity(intent);
+                                                finish();
+
+                                            } else {
+
+                                                auth.signOut();
+                                                Toast.makeText(this, "User profile missing or invalid",
+                                                        Toast.LENGTH_SHORT).show();
+
+                                            }
+
+                                        } else {
+                                            auth.signOut();
+                                            Toast.makeText(this, "Failed to retrieve user role",
+                                                    Toast.LENGTH_SHORT).show();
+                                        }
+
+                                    });
+
                         } else {
                             Toast.makeText(this, "Invalid email or password",
                                     Toast.LENGTH_SHORT).show();
@@ -78,15 +128,6 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(intent);
 
         });
-
-
-
-
-
-
-
-
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
