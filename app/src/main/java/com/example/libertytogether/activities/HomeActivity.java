@@ -30,7 +30,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private ArrayList<Event> eventList = new ArrayList<>();
 
-    // NEW: Store filtered events
+    // Store filtered events
     private ArrayList<Event> filteredEvents = new ArrayList<>();
 
     @Override
@@ -64,8 +64,9 @@ public class HomeActivity extends AppCompatActivity {
         // Connect XML components
         ListView listEvents = findViewById(R.id.listEvents);
         Button logoutButton = findViewById(R.id.btnLogout);
+        Button mapButton = findViewById(R.id.btnMap);
 
-        // NEW: Connect Spinner
+        // Connect Spinner
         Spinner spinnerCategory = findViewById(R.id.spinnerCategory);
 
         // Store event titles
@@ -80,12 +81,12 @@ public class HomeActivity extends AppCompatActivity {
 
         listEvents.setAdapter(adapter);
 
-        // NEW: Store event categories
+        // Store event categories
         ArrayList<String> categories = new ArrayList<>();
 
         categories.add("All Categories");
 
-        // NEW: Create category adapter
+        // Create category adapter
         ArrayAdapter<String> categoryAdapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_item,
@@ -105,8 +106,6 @@ public class HomeActivity extends AppCompatActivity {
 
                 eventList.clear();
                 eventTitles.clear();
-
-                // NEW
                 filteredEvents.clear();
                 categories.clear();
                 categories.add("All Categories");
@@ -120,10 +119,10 @@ public class HomeActivity extends AppCompatActivity {
                         eventList.add(event);
                         eventTitles.add(event.title);
 
-                        // NEW: Initially display all events
+                        // Initially display all events
                         filteredEvents.add(event);
 
-                        // NEW: Add unique categories
+                        // Add unique categories
                         if (event.category != null &&
                                 !categories.contains(event.category)) {
                             categories.add(event.category);
@@ -135,7 +134,7 @@ public class HomeActivity extends AppCompatActivity {
 
                 adapter.notifyDataSetChanged();
 
-                // NEW: Refresh category dropdown
+                // Refresh category dropdown
                 categoryAdapter.notifyDataSetChanged();
 
                 Log.d("CommunityEvents",
@@ -149,7 +148,7 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
-        // NEW: Filter events by selected category
+        // Filter events by selected category
         spinnerCategory.setOnItemSelectedListener(
                 new AdapterView.OnItemSelectedListener() {
 
@@ -186,7 +185,7 @@ public class HomeActivity extends AppCompatActivity {
         listEvents.setOnItemClickListener(
                 (parent, view, position, id) -> {
 
-                    // UPDATED: Select from filtered events
+                    // Select from filtered events
                     Event selectedEvent = filteredEvents.get(position);
 
                     Intent intent = new Intent(
@@ -227,6 +226,17 @@ public class HomeActivity extends AppCompatActivity {
                     startActivity(intent);
 
                 });
+
+        // Open community map
+        mapButton.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    HomeActivity.this,
+                    MapActivity.class
+            );
+
+            startActivity(intent);
+        });
 
         // Logout functionality
         logoutButton.setOnClickListener(v -> {
