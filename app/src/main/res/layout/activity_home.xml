@@ -21,6 +21,12 @@
         android:textSize="20sp"
         android:layout_margin="16dp" />
 
+    <Spinner
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_margin="16dp" />
+
     <ListView
         android:id="@+id/listEvents"
         android:layout_width="match_parent"

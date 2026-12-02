@@ -6,6 +6,9 @@ import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Spinner;
+import android.widget.AdapterView;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,6 +29,9 @@ import java.util.ArrayList;
 public class HomeActivity extends AppCompatActivity {
 
     private ArrayList<Event> eventList = new ArrayList<>();
+
+    // NEW: Store filtered events
+    private ArrayList<Event> filteredEvents = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +65,9 @@ public class HomeActivity extends AppCompatActivity {
         ListView listEvents = findViewById(R.id.listEvents);
         Button logoutButton = findViewById(R.id.btnLogout);
 
+        // NEW: Connect Spinner
+        Spinner spinnerCategory = findViewById(R.id.spinnerCategory);
+
         // Store event titles
         ArrayList<String> eventTitles = new ArrayList<>();
 
@@ -71,6 +80,24 @@ public class HomeActivity extends AppCompatActivity {
 
         listEvents.setAdapter(adapter);
 
+        // NEW: Store event categories
+        ArrayList<String> categories = new ArrayList<>();
+
+        categories.add("All Categories");
+
+        // NEW: Create category adapter
+        ArrayAdapter<String> categoryAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                categories
+        );
+
+        categoryAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinnerCategory.setAdapter(categoryAdapter);
+
         // Retrieve community events
         eventsRef.get().addOnCompleteListener(task -> {
 
@@ -78,6 +105,11 @@ public class HomeActivity extends AppCompatActivity {
 
                 eventList.clear();
                 eventTitles.clear();
+
+                // NEW
+                filteredEvents.clear();
+                categories.clear();
+                categories.add("All Categories");
 
                 for (DataSnapshot snapshot :
                         task.getResult().getChildren()) {
@@ -88,11 +120,23 @@ public class HomeActivity extends AppCompatActivity {
                         eventList.add(event);
                         eventTitles.add(event.title);
 
+                        // NEW: Initially display all events
+                        filteredEvents.add(event);
+
+                        // NEW: Add unique categories
+                        if (event.category != null &&
+                                !categories.contains(event.category)) {
+                            categories.add(event.category);
+                        }
+
                         Log.d("CommunityEvents", event.title);
                     }
                 }
 
                 adapter.notifyDataSetChanged();
+
+                // NEW: Refresh category dropdown
+                categoryAdapter.notifyDataSetChanged();
 
                 Log.d("CommunityEvents",
                         "Total events: " + eventList.size());
@@ -105,11 +149,45 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
+        // NEW: Filter events by selected category
+        spinnerCategory.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+
+                    @Override
+                    public void onItemSelected(AdapterView<?> parent,
+                                               View view,
+                                               int position,
+                                               long id) {
+
+                        String selectedCategory = categories.get(position);
+
+                        filteredEvents.clear();
+                        eventTitles.clear();
+
+                        for (Event event : eventList) {
+
+                            if (selectedCategory.equals("All Categories")
+                                    || selectedCategory.equals(event.category)) {
+
+                                filteredEvents.add(event);
+                                eventTitles.add(event.title);
+                            }
+                        }
+
+                        adapter.notifyDataSetChanged();
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                });
+
         // Handle event selection
         listEvents.setOnItemClickListener(
                 (parent, view, position, id) -> {
 
-                    Event selectedEvent = eventList.get(position);
+                    // UPDATED: Select from filtered events
+                    Event selectedEvent = filteredEvents.get(position);
 
                     Intent intent = new Intent(
                             HomeActivity.this,
