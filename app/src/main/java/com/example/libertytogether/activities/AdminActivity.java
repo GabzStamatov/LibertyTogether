@@ -1,4 +1,4 @@
-package com.example.libertytogether;
+package com.example.libertytogether.activities;
 
 import android.os.Bundle;
 
@@ -10,15 +10,17 @@ import androidx.core.view.WindowInsetsCompat;
 
 import android.content.Intent;
 import android.widget.Button;
+
+import com.example.libertytogether.R;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class HomeActivity extends AppCompatActivity {
+public class AdminActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_home);
+        setContentView(R.layout.activity_admin);
 
         // Initialise Firebase Authentication
         FirebaseAuth auth = FirebaseAuth.getInstance();
@@ -33,12 +35,11 @@ public class HomeActivity extends AppCompatActivity {
             auth.signOut();
 
             // Return to login screen
-            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            Intent intent = new Intent(AdminActivity.this, LoginActivity.class);
             startActivity(intent);
             finish();
 
         });
-
 
 
 

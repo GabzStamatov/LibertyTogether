@@ -1,9 +1,11 @@
-package com.example.libertytogether;
+package com.example.libertytogether.activities;
 
 import android.widget.EditText;
 import android.widget.Button;
 import android.widget.Toast;
 import android.util.Patterns;
+
+import com.example.libertytogether.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.DatabaseReference;
