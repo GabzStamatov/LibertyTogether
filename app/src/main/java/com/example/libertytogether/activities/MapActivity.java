@@ -64,6 +64,17 @@ public class MapActivity extends AppCompatActivity
         Button backButton = findViewById(R.id.btnBack);
 
         backButton.setOnClickListener(v -> finish());
+
+        // Map filter buttons
+        Button nearMeButton = findViewById(R.id.btnNearMe);
+        Button allEventsButton = findViewById(R.id.btnAllEvents);
+
+        allEventsButton.setOnClickListener(v -> {
+            if (googleMap != null) {
+                googleMap.clear();
+                loadEvents();
+            }
+        });
     }
 
     // Called when Google Maps is ready
