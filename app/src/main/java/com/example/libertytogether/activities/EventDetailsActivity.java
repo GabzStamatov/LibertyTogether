@@ -14,6 +14,9 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.libertytogether.R;
 
 import java.util.ArrayList;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.DatabaseReference;
 
 public class EventDetailsActivity extends AppCompatActivity {
 
@@ -47,13 +50,8 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView accessibility = findViewById(R.id.txtAccessibility);
 
         Button backButton = findViewById(R.id.btnBack);
-        Button subscribeButton = findViewById(R.id.btnSubscribe);
-
-        // Subscribe to selected event
-        subscribeButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Subscribe selected",
-                    Toast.LENGTH_SHORT).show();
-        });
+        // Connect to Firebase subscriptions
+        FirebaseAuth auth = FirebaseAuth.getInstance();
 
         // Retrieve Bundle
         Bundle bundle = getIntent().getExtras();
@@ -65,6 +63,41 @@ public class EventDetailsActivity extends AppCompatActivity {
             finish();
             return;
         }
+        Button subscribeButton = findViewById(R.id.btnSubscribe);
+
+        // Connect to Firebase subscriptions
+        FirebaseDatabase database = FirebaseDatabase.getInstance(
+                "https://libertytogether-49659-default-rtdb.europe-west1.firebasedatabase.app"
+        );
+
+        DatabaseReference subscriptionsRef =
+                database.getReference("Subscriptions");
+
+        String eventId = bundle.getString("event_id");
+
+
+        // Subscribe to selected event
+        subscribeButton.setOnClickListener(v -> {
+
+            if (auth.getCurrentUser() == null || eventId == null) {
+                return;
+            }
+
+            String uid = auth.getCurrentUser().getUid();
+
+            subscriptionsRef.child(uid).child(eventId)
+                    .setValue(true)
+                    .addOnCompleteListener(task -> {
+
+                        if (task.isSuccessful()) {
+                            Toast.makeText(this, "Subscribed successfully",
+                                    Toast.LENGTH_SHORT).show();
+                        } else {
+                            Toast.makeText(this, "Subscription failed",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+        });
 
         // Display event information
         title.setText(bundle.getString("title"));
