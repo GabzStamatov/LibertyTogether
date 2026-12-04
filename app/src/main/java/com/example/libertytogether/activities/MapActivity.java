@@ -1,12 +1,19 @@
 package com.example.libertytogether.activities;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
+import android.location.LocationManager;
+import android.location.LocationListener;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -69,9 +76,20 @@ public class MapActivity extends AppCompatActivity
         Button nearMeButton = findViewById(R.id.btnNearMe);
         Button allEventsButton = findViewById(R.id.btnAllEvents);
 
+        nearMeButton.setOnClickListener(v -> getUserLocation());
+
         allEventsButton.setOnClickListener(v -> {
             if (googleMap != null) {
+
                 googleMap.clear();
+
+                // Centre map on Dublin
+                LatLng dublin = new LatLng(53.3498, -6.2603);
+
+                googleMap.moveCamera(
+                        CameraUpdateFactory.newLatLngZoom(dublin, 11)
+                );
+
                 loadEvents();
             }
         });
@@ -134,6 +152,59 @@ public class MapActivity extends AppCompatActivity
                 startActivity(intent);
             }
         });
+    }
+
+    // Retrieve the user's location
+    private void getUserLocation() {
+
+        if (ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+
+            ActivityCompat.requestPermissions(this,
+                    new String[]{
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                    }, 100);
+
+            return;
+        }
+
+        LocationManager locationManager =
+                (LocationManager) getSystemService(LOCATION_SERVICE);
+
+        LocationListener locationListener = new LocationListener() {
+
+            @Override
+            public void onLocationChanged(Location location) {
+
+                double latitude = location.getLatitude();
+                double longitude = location.getLongitude();
+
+                Log.d("UserLocation", latitude + ", " + longitude);
+
+                // Centre map on the user's location
+                LatLng userPosition = new LatLng(latitude, longitude);
+
+                googleMap.moveCamera(
+                        CameraUpdateFactory.newLatLngZoom(userPosition, 13)
+                );
+
+                // Stop receiving location updates
+                locationManager.removeUpdates(this);
+            }
+        };
+
+        if (googleMap != null) {
+            googleMap.setMyLocationEnabled(true);
+
+            locationManager.requestLocationUpdates(
+                    LocationManager.GPS_PROVIDER,
+                    0,
+                    0,
+                    locationListener
+            );
+        }
     }
 
     // Retrieve events from Firebase
