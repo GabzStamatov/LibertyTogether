@@ -1,5 +1,6 @@
 package com.example.libertytogether.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
@@ -18,11 +19,14 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+
+import java.util.ArrayList;
 
 public class MapActivity extends AppCompatActivity
         implements OnMapReadyCallback {
@@ -77,6 +81,48 @@ public class MapActivity extends AppCompatActivity
 
         // Retrieve community events
         loadEvents();
+
+        // Open event details when information window is selected
+        googleMap.setOnInfoWindowClickListener(marker -> {
+
+            Event selectedEvent = (Event) marker.getTag();
+
+            if (selectedEvent != null) {
+
+                Intent intent = new Intent(
+                        MapActivity.this,
+                        EventDetailsActivity.class
+                );
+
+                Bundle bundle = new Bundle();
+
+                bundle.putString("event_id", selectedEvent.event_id);
+                bundle.putString("title", selectedEvent.title);
+                bundle.putString("category", selectedEvent.category);
+                bundle.putString("description", selectedEvent.description);
+
+                bundle.putString("start", selectedEvent.datetime.start);
+                bundle.putString("end", selectedEvent.datetime.end);
+                bundle.putString("recurrence", selectedEvent.datetime.recurrence);
+
+                bundle.putString("venue", selectedEvent.location.venue_name);
+                bundle.putString("address", selectedEvent.location.address);
+
+                bundle.putString("organisation",
+                        selectedEvent.partner_organization.name);
+
+                bundle.putInt("capacity", selectedEvent.capacity);
+                bundle.putBoolean("is_free", selectedEvent.is_free);
+
+                bundle.putStringArrayList("accessibility",
+                        selectedEvent.accessibility == null
+                                ? new ArrayList<>()
+                                : new ArrayList<>(selectedEvent.accessibility));
+
+                intent.putExtras(bundle);
+                startActivity(intent);
+            }
+        });
     }
 
     // Retrieve events from Firebase
@@ -109,12 +155,17 @@ public class MapActivity extends AppCompatActivity
                         );
 
                         // Add marker to map
-                        googleMap.addMarker(
+                        Marker marker = googleMap.addMarker(
                                 new MarkerOptions()
                                         .position(eventPosition)
                                         .title(event.title)
-                                        .snippet(event.category)
+                                        .snippet(event.category + " - Tap for details")
                         );
+
+                        // Associate event with marker
+                        if (marker != null) {
+                            marker.setTag(event);
+                        }
                     }
                 }
 
