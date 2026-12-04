@@ -15,6 +15,12 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.Toast;
 
+import com.example.libertytogether.models.Event;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.DatabaseReference;
+
+import java.util.ArrayList;
+
 public class AddEventActivity extends AppCompatActivity {
 
     @Override
@@ -35,6 +41,13 @@ public class AddEventActivity extends AppCompatActivity {
         EditText longitudeInput = findViewById(R.id.editLongitude);
         EditText capacityInput = findViewById(R.id.editCapacity);
         CheckBox freeInput = findViewById(R.id.checkFree);
+
+        // Connect to Firebase events
+        FirebaseDatabase database = FirebaseDatabase.getInstance(
+                "https://libertytogether-49659-default-rtdb.europe-west1.firebasedatabase.app"
+        );
+
+        DatabaseReference eventsRef = database.getReference("Events");
 
         // Connect buttons
         Button saveButton = findViewById(R.id.btnSaveEvent);
@@ -67,7 +80,6 @@ public class AddEventActivity extends AppCompatActivity {
                     venue.isEmpty() || address.isEmpty() ||
                     latitude.isEmpty() || longitude.isEmpty() ||
                     capacity.isEmpty()) {
-
                 Toast.makeText(this, "Please complete all fields",
                         Toast.LENGTH_SHORT).show();
                 return;
@@ -94,8 +106,52 @@ public class AddEventActivity extends AppCompatActivity {
                 return;
             }
 
-            Toast.makeText(this, "Validation successful",
-                    Toast.LENGTH_SHORT).show();
+            // Generate a unique event key
+            DatabaseReference newEventRef = eventsRef.push();
+
+            // Create event
+            Event event = new Event();
+
+            event.event_id = newEventRef.getKey();
+            event.title = title;
+            event.description = description;
+            event.category = category;
+            event.capacity = Integer.parseInt(capacity);
+            event.is_free = isFree;
+
+            // Event organisation
+            event.partner_organization = new Event.PartnerOrganization();
+            event.partner_organization.name = organisation;
+
+            // Event date and time
+            event.datetime = new Event.DateTime();
+            event.datetime.start = start;
+            event.datetime.end = end;
+            event.datetime.recurrence = "none";
+
+            // Event location
+            event.location = new Event.Location();
+            event.location.venue_name = venue;
+            event.location.address = address;
+
+            // Event coordinates
+            event.location.coordinates = new Event.Coordinates();
+            event.location.coordinates.lat = Double.parseDouble(latitude);
+            event.location.coordinates.lng = Double.parseDouble(longitude);
+
+            event.accessibility = new ArrayList<>();
+
+            // Save event to Firebase
+            newEventRef.setValue(event).addOnCompleteListener(task -> {
+
+                if (task.isSuccessful()) {
+                    Toast.makeText(this, "Event saved successfully",
+                            Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, "Failed to save event",
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
         });
 
 
