@@ -141,12 +141,29 @@ public class AddEventActivity extends AppCompatActivity {
 
             event.accessibility = new ArrayList<>();
 
+            saveButton.setEnabled(false);
+
             // Save event to Firebase
             newEventRef.setValue(event).addOnCompleteListener(task -> {
+
+                saveButton.setEnabled(true);
 
                 if (task.isSuccessful()) {
                     Toast.makeText(this, "Event saved successfully",
                             Toast.LENGTH_SHORT).show();
+                    // Clear form after successful submission
+                    titleInput.setText("");
+                    descriptionInput.setText("");
+                    categoryInput.setText("");
+                    organisationInput.setText("");
+                    startInput.setText("");
+                    endInput.setText("");
+                    venueInput.setText("");
+                    addressInput.setText("");
+                    latitudeInput.setText("");
+                    longitudeInput.setText("");
+                    capacityInput.setText("");
+                    freeInput.setChecked(false);
                 } else {
                     Toast.makeText(this, "Failed to save event",
                             Toast.LENGTH_SHORT).show();
