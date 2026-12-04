@@ -76,6 +76,7 @@ public class HomeActivity extends AppCompatActivity {
         // Connect XML components
         ListView listEvents = findViewById(R.id.listEvents);
         Button logoutButton = findViewById(R.id.btnLogout);
+        Button subscriptionsButton = findViewById(R.id.btnSubscriptions);
         Button mapButton = findViewById(R.id.btnMap);
 
         // Connect Spinner
@@ -247,6 +248,14 @@ public class HomeActivity extends AppCompatActivity {
                     MapActivity.class
             );
 
+            startActivity(intent);
+        });
+
+        // Open subscribed events
+        subscriptionsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    HomeActivity.this, SubscriptionsActivity.class
+            );
             startActivity(intent);
         });
 

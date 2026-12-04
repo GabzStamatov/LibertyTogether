@@ -48,6 +48,13 @@
         android:text="View Calendar" />
 
     <Button
+        android:id="@+id/btnSubscriptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My Subscriptions"
+        android:layout_marginHorizontal="16dp" />
+
+    <Button
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
