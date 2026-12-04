@@ -19,6 +19,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.DatabaseReference;
 
 public class EventDetailsActivity extends AppCompatActivity {
+    private boolean isSubscribed = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,8 +76,36 @@ public class EventDetailsActivity extends AppCompatActivity {
 
         String eventId = bundle.getString("event_id");
 
+        // Check whether the user is already subscribed
+        subscribeButton.setEnabled(false);
 
-        // Subscribe to selected event
+        if (auth.getCurrentUser() != null && eventId != null) {
+
+            String uid = auth.getCurrentUser().getUid();
+
+            subscriptionsRef.child(uid).child(eventId).get()
+                    .addOnCompleteListener(task -> {
+
+                        if (task.isSuccessful()) {
+
+                            isSubscribed = task.getResult().exists();
+
+                            subscribeButton.setText(
+                                    isSubscribed ? "Unsubscribe" : "Subscribe"
+                            );
+
+                            subscribeButton.setEnabled(true);
+
+                        } else {
+                            Toast.makeText(this,
+                                    "Failed to check subscription",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
+        }
+
+
+        // Subscribe or unsubscribe from selected event
         subscribeButton.setOnClickListener(v -> {
 
             if (auth.getCurrentUser() == null || eventId == null) {
@@ -85,18 +114,51 @@ public class EventDetailsActivity extends AppCompatActivity {
 
             String uid = auth.getCurrentUser().getUid();
 
-            subscriptionsRef.child(uid).child(eventId)
-                    .setValue(true)
-                    .addOnCompleteListener(task -> {
+            DatabaseReference subscriptionRef =
+                    subscriptionsRef.child(uid).child(eventId);
 
-                        if (task.isSuccessful()) {
-                            Toast.makeText(this, "Subscribed successfully",
-                                    Toast.LENGTH_SHORT).show();
-                        } else {
-                            Toast.makeText(this, "Subscription failed",
-                                    Toast.LENGTH_SHORT).show();
-                        }
-                    });
+            subscribeButton.setEnabled(false);
+
+            if (isSubscribed) {
+
+                // Remove subscription
+                subscriptionRef.removeValue()
+                        .addOnCompleteListener(task -> {
+
+                            subscribeButton.setEnabled(true);
+
+                            if (task.isSuccessful()) {
+                                isSubscribed = false;
+                                subscribeButton.setText("Subscribe");
+
+                                Toast.makeText(this, "Unsubscribed successfully",
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(this, "Unsubscribe failed",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        });
+
+            } else {
+
+                // Save subscription
+                subscriptionRef.setValue(true)
+                        .addOnCompleteListener(task -> {
+
+                            subscribeButton.setEnabled(true);
+
+                            if (task.isSuccessful()) {
+                                isSubscribed = true;
+                                subscribeButton.setText("Unsubscribe");
+
+                                Toast.makeText(this, "Subscribed successfully",
+                                        Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(this, "Subscription failed",
+                                        Toast.LENGTH_SHORT).show();
+                            }
+                        });
+            }
         });
 
         // Display event information
