@@ -39,6 +39,7 @@ public class MapActivity extends AppCompatActivity
         implements OnMapReadyCallback {
 
     private GoogleMap googleMap;
+    private Location userLocation;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,7 +82,8 @@ public class MapActivity extends AppCompatActivity
         allEventsButton.setOnClickListener(v -> {
             if (googleMap != null) {
 
-                googleMap.clear();
+                // Remove location filter
+                userLocation = null;
 
                 // Centre map on Dublin
                 LatLng dublin = new LatLng(53.3498, -6.2603);
@@ -178,6 +180,8 @@ public class MapActivity extends AppCompatActivity
             @Override
             public void onLocationChanged(Location location) {
 
+                userLocation = location;
+
                 double latitude = location.getLatitude();
                 double longitude = location.getLongitude();
 
@@ -189,6 +193,9 @@ public class MapActivity extends AppCompatActivity
                 googleMap.moveCamera(
                         CameraUpdateFactory.newLatLngZoom(userPosition, 13)
                 );
+
+                // Retrieve nearby events
+                loadEvents();
 
                 // Stop receiving location updates
                 locationManager.removeUpdates(this);
@@ -221,6 +228,8 @@ public class MapActivity extends AppCompatActivity
 
             if (task.isSuccessful()) {
 
+                googleMap.clear();
+
                 for (DataSnapshot snapshot :
                         task.getResult().getChildren()) {
 
@@ -235,6 +244,22 @@ public class MapActivity extends AppCompatActivity
                                 event.location.coordinates.lat,
                                 event.location.coordinates.lng
                         );
+
+                        // Filter events based on distance
+                        if (userLocation != null) {
+
+                            Location eventLocation = new Location("Event");
+
+                            eventLocation.setLatitude(eventPosition.latitude);
+                            eventLocation.setLongitude(eventPosition.longitude);
+
+                            float distance =
+                                    userLocation.distanceTo(eventLocation);
+
+                            if (distance > 5000) {
+                                continue;
+                            }
+                        }
 
                         // Add marker to map
                         Marker marker = googleMap.addMarker(
