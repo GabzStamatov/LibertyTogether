@@ -51,14 +51,14 @@
             android:id="@+id/editStart"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Start: YYYY-MM-DDTHH:MM:SSZ"
+            android:hint="Start: YYYY-MM-DD THH:MM:SSZ"
             android:inputType="text" />
 
         <EditText
             android:id="@+id/editEnd"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="End: YYYY-MM-DDTHH:MM:SSZ"
+            android:hint="End: YYYY-MM-DD THH:MM:SSZ"
             android:inputType="text" />
 
         <EditText

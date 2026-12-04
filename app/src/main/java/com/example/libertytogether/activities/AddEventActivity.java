@@ -13,6 +13,7 @@ import com.example.libertytogether.R;
 import android.widget.EditText;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.Toast;
 
 public class AddEventActivity extends AppCompatActivity {
 
@@ -41,6 +42,61 @@ public class AddEventActivity extends AppCompatActivity {
 
         // Return to administrator dashboard
         backButton.setOnClickListener(v -> finish());
+
+        // Retrieve and validate event information
+        saveButton.setOnClickListener(v -> {
+
+            String title = titleInput.getText().toString().trim();
+            String description = descriptionInput.getText().toString().trim();
+            String category = categoryInput.getText().toString().trim();
+            String organisation = organisationInput.getText().toString().trim();
+            String start = startInput.getText().toString().trim();
+            String end = endInput.getText().toString().trim();
+            String venue = venueInput.getText().toString().trim();
+            String address = addressInput.getText().toString().trim();
+            String latitude = latitudeInput.getText().toString().trim();
+            String longitude = longitudeInput.getText().toString().trim();
+            String capacity = capacityInput.getText().toString().trim();
+
+            boolean isFree = freeInput.isChecked();
+
+            // Check for empty fields
+            if (title.isEmpty() || description.isEmpty() ||
+                    category.isEmpty() || organisation.isEmpty() ||
+                    start.isEmpty() || end.isEmpty() ||
+                    venue.isEmpty() || address.isEmpty() ||
+                    latitude.isEmpty() || longitude.isEmpty() ||
+                    capacity.isEmpty()) {
+
+                Toast.makeText(this, "Please complete all fields",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Validate numerical inputs
+            try {
+                double lat = Double.parseDouble(latitude);
+                double lng = Double.parseDouble(longitude);
+                int eventCapacity = Integer.parseInt(capacity);
+
+                if (lat < -90 || lat > 90 ||
+                        lng < -180 || lng > 180 ||
+                        eventCapacity <= 0) {
+
+                    Toast.makeText(this, "Invalid coordinates or capacity",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Invalid numerical input",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Toast.makeText(this, "Validation successful",
+                    Toast.LENGTH_SHORT).show();
+        });
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
