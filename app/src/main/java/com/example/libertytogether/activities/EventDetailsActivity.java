@@ -47,6 +47,13 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView accessibility = findViewById(R.id.txtAccessibility);
 
         Button backButton = findViewById(R.id.btnBack);
+        Button subscribeButton = findViewById(R.id.btnSubscribe);
+
+        // Subscribe to selected event
+        subscribeButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Subscribe selected",
+                    Toast.LENGTH_SHORT).show();
+        });
 
         // Retrieve Bundle
         Bundle bundle = getIntent().getExtras();
