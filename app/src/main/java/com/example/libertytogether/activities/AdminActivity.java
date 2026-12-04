@@ -28,6 +28,8 @@ public class AdminActivity extends AppCompatActivity {
         // Connect logout button
         Button logoutButton = findViewById(R.id.btnLogout);
 
+        Button addEventButton = findViewById(R.id.btnAddEvent);
+
         // Logout button listener
         logoutButton.setOnClickListener(v -> {
 
@@ -39,6 +41,15 @@ public class AdminActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
 
+        });
+
+        // Open event creation activity
+        addEventButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminActivity.this,
+                    AddEventActivity.class
+            );
+            startActivity(intent);
         });
 
 
