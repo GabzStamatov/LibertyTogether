@@ -51,6 +51,18 @@ public class HomeActivity extends AppCompatActivity {
                     return insets;
                 });
 
+        // Open community calendar
+        Button calendarButton = findViewById(R.id.btnCalendar);
+
+        calendarButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    HomeActivity.this,
+                    CalendarActivity.class
+            );
+
+            startActivity(intent);
+        });
+
         // Firebase Authentication
         FirebaseAuth auth = FirebaseAuth.getInstance();
 
