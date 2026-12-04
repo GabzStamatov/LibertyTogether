@@ -19,12 +19,20 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import android.widget.CalendarView;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 import java.util.ArrayList;
 
 public class CalendarActivity extends AppCompatActivity {
 
     private ArrayList<Event> eventList = new ArrayList<>();
     private ArrayList<String> eventTitles = new ArrayList<>();
+
+    private ArrayList<Event> filteredEvents = new ArrayList<>();
+    private String selectedDate;
 
     private ArrayAdapter<String> adapter;
 
@@ -49,6 +57,7 @@ public class CalendarActivity extends AppCompatActivity {
         // Connect interface elements
         ListView listEvents = findViewById(R.id.listCalendarEvents);
         Button backButton = findViewById(R.id.btnBack);
+        CalendarView calendarView = findViewById(R.id.calendarView);
 
         // Set up event list adapter
         adapter = new ArrayAdapter<>(
@@ -58,6 +67,29 @@ public class CalendarActivity extends AppCompatActivity {
         );
 
         listEvents.setAdapter(adapter);
+
+        // Retrieve the initially selected date
+        SimpleDateFormat dateFormat =
+                new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+
+        selectedDate = dateFormat.format(
+                new Date(calendarView.getDate())
+        );
+
+        // Filter events when a date is selected
+        calendarView.setOnDateChangeListener(
+                (view, year, month, dayOfMonth) -> {
+
+                    selectedDate = String.format(
+                            Locale.US,
+                            "%04d-%02d-%02d",
+                            year,
+                            month + 1,
+                            dayOfMonth
+                    );
+
+                    filterEvents();
+                });
 
         // Retrieve events from Firebase
         loadEvents();
@@ -89,11 +121,10 @@ public class CalendarActivity extends AppCompatActivity {
 
                     if (event != null) {
                         eventList.add(event);
-                        eventTitles.add(event.title);
                     }
                 }
 
-                adapter.notifyDataSetChanged();
+                filterEvents();
 
             } else {
 
@@ -102,5 +133,24 @@ public class CalendarActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT).show();
             }
         });
+    }
+    // Display events matching the selected date
+    private void filterEvents() {
+
+        filteredEvents.clear();
+        eventTitles.clear();
+
+        for (Event event : eventList) {
+
+            if (event.datetime != null &&
+                    event.datetime.start != null &&
+                    event.datetime.start.startsWith(selectedDate)) {
+
+                filteredEvents.add(event);
+                eventTitles.add(event.title);
+            }
+        }
+
+        adapter.notifyDataSetChanged();
     }
 }
