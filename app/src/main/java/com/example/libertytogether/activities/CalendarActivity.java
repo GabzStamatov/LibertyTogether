@@ -25,6 +25,7 @@ import java.util.Date;
 import java.util.Locale;
 
 import java.util.ArrayList;
+import android.content.Intent;
 
 public class CalendarActivity extends AppCompatActivity {
 
@@ -93,6 +94,46 @@ public class CalendarActivity extends AppCompatActivity {
 
         // Retrieve events from Firebase
         loadEvents();
+
+        // Open selected event details
+        listEvents.setOnItemClickListener(
+                (parent, view, position, id) -> {
+
+                    Event selectedEvent = filteredEvents.get(position);
+
+                    Intent intent = new Intent(
+                            CalendarActivity.this,
+                            EventDetailsActivity.class
+                    );
+
+                    Bundle bundle = new Bundle();
+
+                    bundle.putString("event_id", selectedEvent.event_id);
+                    bundle.putString("title", selectedEvent.title);
+                    bundle.putString("category", selectedEvent.category);
+                    bundle.putString("description", selectedEvent.description);
+
+                    bundle.putString("start", selectedEvent.datetime.start);
+                    bundle.putString("end", selectedEvent.datetime.end);
+                    bundle.putString("recurrence", selectedEvent.datetime.recurrence);
+
+                    bundle.putString("venue", selectedEvent.location.venue_name);
+                    bundle.putString("address", selectedEvent.location.address);
+
+                    bundle.putString("organisation",
+                            selectedEvent.partner_organization.name);
+
+                    bundle.putInt("capacity", selectedEvent.capacity);
+                    bundle.putBoolean("is_free", selectedEvent.is_free);
+
+                    bundle.putStringArrayList("accessibility",
+                            selectedEvent.accessibility == null
+                                    ? new ArrayList<>()
+                                    : new ArrayList<>(selectedEvent.accessibility));
+
+                    intent.putExtras(bundle);
+                    startActivity(intent);
+                });
 
         // Back button
         backButton.setOnClickListener(v -> finish());
