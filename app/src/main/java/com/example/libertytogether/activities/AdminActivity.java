@@ -40,6 +40,7 @@ public class AdminActivity extends AppCompatActivity {
         Button logoutButton = findViewById(R.id.btnLogout);
         Button addEventButton = findViewById(R.id.btnAddEvent);
         Button createSurveyButton = findViewById(R.id.btnCreateSurvey);
+        Button viewFeedbackButton = findViewById(R.id.btnViewFeedback);
 
         // Open event creation activity
         addEventButton.setOnClickListener(v -> {
@@ -53,6 +54,14 @@ public class AdminActivity extends AppCompatActivity {
         createSurveyButton.setOnClickListener(v -> {
             Intent intent = new Intent(
                     AdminActivity.this, CreateSurveyActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Open event feedback activity
+        viewFeedbackButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminActivity.this, ViewFeedbackActivity.class
             );
             startActivity(intent);
         });

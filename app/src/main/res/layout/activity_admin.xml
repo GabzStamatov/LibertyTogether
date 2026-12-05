@@ -28,6 +28,13 @@
         android:text="Create Survey" />
 
     <Button
+        android:id="@+id/btnViewFeedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="30dp"
+        android:text="View Feedback" />
+
+    <Button
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
