@@ -4,6 +4,13 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.text.SimpleDateFormat;
+import java.text.ParseException;
+import java.util.Locale;
+import java.util.TimeZone;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.provider.CalendarContract;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -209,10 +216,65 @@ public class EventDetailsActivity extends AppCompatActivity {
             accessibility.setText("Accessibility: Not specified");
         }
 
-        // Add event to calendar
+// Convert event dates for calendar
         reminderButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Calendar reminder selected",
-                    Toast.LENGTH_SHORT).show();
+
+            SimpleDateFormat dateFormat = new SimpleDateFormat(
+                    "yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US
+            );
+
+            dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+            dateFormat.setLenient(false);
+
+            try {
+
+                long startTime = dateFormat.parse(
+                        bundle.getString("start")
+                ).getTime();
+
+                long endTime = dateFormat.parse(
+                        bundle.getString("end")
+                ).getTime();
+
+// Validate event time
+                if (endTime <= startTime) {
+                    Toast.makeText(this, "Invalid event time",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+// Open calendar with event information
+                Intent intent = new Intent(Intent.ACTION_INSERT);
+
+                intent.setData(CalendarContract.Events.CONTENT_URI);
+
+                intent.putExtra(CalendarContract.Events.TITLE,
+                        bundle.getString("title"));
+
+                intent.putExtra(CalendarContract.Events.DESCRIPTION,
+                        bundle.getString("description"));
+
+                intent.putExtra(CalendarContract.Events.EVENT_LOCATION,
+                        bundle.getString("address"));
+
+                intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME,
+                        startTime);
+
+                intent.putExtra(CalendarContract.EXTRA_EVENT_END_TIME,
+                        endTime);
+
+                startActivity(intent);
+
+            } catch (ActivityNotFoundException e) {
+
+                Toast.makeText(this, "No calendar app available",
+                        Toast.LENGTH_SHORT).show();
+
+            } catch (ParseException | NullPointerException e) {
+
+                Toast.makeText(this, "Invalid event dates",
+                        Toast.LENGTH_SHORT).show();
+            }
         });
 
         // Return to HomeActivity
