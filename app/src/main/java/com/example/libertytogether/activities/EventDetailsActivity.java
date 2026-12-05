@@ -65,6 +65,7 @@ public class EventDetailsActivity extends AppCompatActivity {
             return;
         }
         Button subscribeButton = findViewById(R.id.btnSubscribe);
+        Button reminderButton = findViewById(R.id.btnReminder);
 
         // Connect to Firebase subscriptions
         FirebaseDatabase database = FirebaseDatabase.getInstance(
@@ -207,6 +208,12 @@ public class EventDetailsActivity extends AppCompatActivity {
         } else {
             accessibility.setText("Accessibility: Not specified");
         }
+
+        // Add event to calendar
+        reminderButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Calendar reminder selected",
+                    Toast.LENGTH_SHORT).show();
+        });
 
         // Return to HomeActivity
         backButton.setOnClickListener(v -> finish());
