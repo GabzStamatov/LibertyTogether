@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.DatabaseReference;
+import android.view.View;
 
 public class EventDetailsActivity extends AppCompatActivity {
     private boolean isSubscribed = false;
@@ -73,6 +74,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         }
         Button subscribeButton = findViewById(R.id.btnSubscribe);
         Button reminderButton = findViewById(R.id.btnReminder);
+        Button surveyButton = findViewById(R.id.btnSurvey);
 
         // Connect to Firebase subscriptions
         FirebaseDatabase database = FirebaseDatabase.getInstance(
@@ -83,6 +85,21 @@ public class EventDetailsActivity extends AppCompatActivity {
                 database.getReference("Subscriptions");
 
         String eventId = bundle.getString("event_id");
+        // Check whether the event has a survey
+        DatabaseReference surveysRef = database.getReference("Surveys");
+
+        if (eventId != null) {
+
+            surveysRef.child(eventId).child("question").get()
+                    .addOnCompleteListener(task -> {
+
+                        if (task.isSuccessful()
+                                && task.getResult().exists()) {
+
+                            surveyButton.setVisibility(View.VISIBLE);
+                        }
+                    });
+        }
 
         // Check whether the user is already subscribed
         subscribeButton.setEnabled(false);
@@ -275,6 +292,19 @@ public class EventDetailsActivity extends AppCompatActivity {
                 Toast.makeText(this, "Invalid event dates",
                         Toast.LENGTH_SHORT).show();
             }
+        });
+
+        // Open event survey
+        surveyButton.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    EventDetailsActivity.this, SurveyActivity.class
+            );
+
+            intent.putExtra("event_id", eventId);
+            intent.putExtra("title", bundle.getString("title"));
+
+            startActivity(intent);
         });
 
         // Return to HomeActivity

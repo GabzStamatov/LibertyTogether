@@ -91,6 +91,14 @@
             android:layout_marginTop="8dp" />
 
         <Button
+            android:id="@+id/btnSurvey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Complete Survey"
+            android:layout_marginTop="8dp"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnBack"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
