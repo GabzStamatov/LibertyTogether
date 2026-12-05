@@ -22,6 +22,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.DataSnapshot;
 
 import java.util.ArrayList;
+import android.content.Intent;
 
 public class SubscriptionsActivity extends AppCompatActivity {
 
@@ -44,6 +45,8 @@ public class SubscriptionsActivity extends AppCompatActivity {
         ListView listSubscriptions = findViewById(R.id.listSubscriptions);
 
         ArrayList<String> eventTitles = new ArrayList<>();
+
+        ArrayList<Event> subscribedEvents = new ArrayList<>();
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
@@ -88,6 +91,8 @@ public class SubscriptionsActivity extends AppCompatActivity {
 
                                 eventTitles.clear();
 
+                                subscribedEvents.clear();
+
                                 for (DataSnapshot snapshot :
                                         eventTask.getResult().getChildren()) {
 
@@ -97,6 +102,7 @@ public class SubscriptionsActivity extends AppCompatActivity {
                                             && subscriptions.hasChild(event.event_id)) {
 
                                         eventTitles.add(event.title);
+                                        subscribedEvents.add(event);
                                     }
                                 }
 
@@ -113,5 +119,44 @@ public class SubscriptionsActivity extends AppCompatActivity {
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
+
+        // Open selected subscribed event
+        listSubscriptions.setOnItemClickListener((parent, view, position, id) -> {
+
+            Event selectedEvent = subscribedEvents.get(position);
+
+            Intent intent = new Intent(
+                    SubscriptionsActivity.this,
+                    EventDetailsActivity.class
+            );
+
+            Bundle bundle = new Bundle();
+
+            bundle.putString("event_id", selectedEvent.event_id);
+            bundle.putString("title", selectedEvent.title);
+            bundle.putString("category", selectedEvent.category);
+            bundle.putString("description", selectedEvent.description);
+
+            bundle.putString("start", selectedEvent.datetime.start);
+            bundle.putString("end", selectedEvent.datetime.end);
+            bundle.putString("recurrence", selectedEvent.datetime.recurrence);
+
+            bundle.putString("venue", selectedEvent.location.venue_name);
+            bundle.putString("address", selectedEvent.location.address);
+
+            bundle.putString("organisation",
+                    selectedEvent.partner_organization.name);
+
+            bundle.putInt("capacity", selectedEvent.capacity);
+            bundle.putBoolean("is_free", selectedEvent.is_free);
+
+            if (selectedEvent.accessibility != null) {
+                bundle.putStringArrayList("accessibility",
+                        new ArrayList<>(selectedEvent.accessibility));
+            }
+
+            intent.putExtras(bundle);
+            startActivity(intent);
+        });
     }
 }
