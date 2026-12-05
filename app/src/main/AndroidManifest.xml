@@ -63,6 +63,9 @@
             android:name=".activities.SubscriptionsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.CreateSurveyActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
