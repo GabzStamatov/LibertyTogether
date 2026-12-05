@@ -15,6 +15,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.libertytogether.R;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.auth.FirebaseAuth;
+import java.util.HashMap;
 
 public class SurveyActivity extends AppCompatActivity {
 
@@ -62,6 +64,8 @@ public class SurveyActivity extends AppCompatActivity {
         );
 
         DatabaseReference surveysRef = database.getReference("Surveys");
+        DatabaseReference feedbackRef = database.getReference("Feedback");
+        FirebaseAuth auth = FirebaseAuth.getInstance();
 
         // Retrieve survey question
         surveysRef.child(eventId).child("question").get()
@@ -85,7 +89,7 @@ public class SurveyActivity extends AppCompatActivity {
                     }
                 });
 
-        // Validate user answer
+        // Validate and submit user feedback
         submitButton.setOnClickListener(v -> {
 
             String answer = answerInput.getText().toString().trim();
@@ -96,8 +100,44 @@ public class SurveyActivity extends AppCompatActivity {
                 return;
             }
 
-            Toast.makeText(this, "Validation successful",
-                    Toast.LENGTH_SHORT).show();
+            if (auth.getCurrentUser() == null) {
+                Toast.makeText(this, "Please log in",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Retrieve the current user's UID
+            String uid = auth.getCurrentUser().getUid();
+
+            // Store the question and answer
+            HashMap<String, String> feedback = new HashMap<>();
+
+            feedback.put("question", questionText.getText().toString());
+            feedback.put("answer", answer);
+
+            // Prevent repeated submissions while saving
+            submitButton.setEnabled(false);
+
+            // Save feedback to Firebase
+            feedbackRef.child(eventId).child(uid)
+                    .setValue(feedback)
+                    .addOnCompleteListener(task -> {
+
+                        if (task.isSuccessful()) {
+
+                            Toast.makeText(this, "Feedback submitted successfully",
+                                    Toast.LENGTH_SHORT).show();
+
+                            finish();
+
+                        } else {
+
+                            submitButton.setEnabled(true);
+
+                            Toast.makeText(this, "Failed to submit feedback",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
         });
 
         // Return to event details
