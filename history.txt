@@ -1,0 +1,215 @@
+﻿commit daa8c11aa3ba7220b7bc7b7aac52de44b8a7a070
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 04:04:45 2026 +0000
+
+    event feedback retrieval and administrator feedback viewing
+
+commit 2723462d52a751af3320eec636e5dfa8576927f0
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 03:20:40 2026 +0000
+
+    administrator feedback interface and navigation
+
+commit 5cc4ccba3aec8e8e09c33bdc52750daf7f0129ff
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 02:56:56 2026 +0000
+
+    user survey feedback submission and Firebase storage
+
+commit 67e05e8def79556141eb3ba1962a590cf64575c7
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 02:04:21 2026 +0000
+
+    user survey layout, Firebase question retrieval and answer validation
+
+commit 24f31a7a1920c742ebf85b3e95e048acd8c92b3b
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 01:23:14 2026 +0000
+
+    conditional survey visibility and user survey navigation
+
+commit 6ee7c21bdfcc15785748f955a3da6cd361fff9b2
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 01:02:46 2026 +0000
+
+    added create survey activity, connected it to admin
+
+commit f9d92254f48f048065103fb2c6c7d479bca272a0
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 00:28:14 2026 +0000
+
+    implemented calendar reminder, listener and date conversions
+
+commit 93b49f39b0d9047edcc9c35331efaf49e1d3f34e
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 00:19:37 2026 +0000
+
+    calendar reminder button and click listener
+
+commit 2ae02b4f1cd0aadd3470b459d6a9d6401a65abc3
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Sat Dec 5 00:13:45 2026 +0000
+
+    event details navigation from subscribed events
+
+commit 10ff960889ecb62c0c9d4fa1b547a8d15de21997
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:53:25 2026 +0000
+
+    Retrieve and display user subscribed events from Firebase
+
+commit 452d1dfde4f868b347cb0360fcfee4d788d24eb4
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:44:35 2026 +0000
+
+    subscriptions activity and implement home navigation
+
+commit 54d061a3e2d9bb9f790b9709fe2410f78cca7364
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:33:01 2026 +0000
+
+    unsubscribe functionality and dynamic subscription button state
+
+commit f816b83dcca380ee8b9d5aa7ecd454b376faf32b
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:29:10 2026 +0000
+
+    user event subscription storage in Firebase
+
+commit 216044f8b315369df1fddd4a9aa75fedf46cab45
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:07:05 2026 +0000
+
+    event subscription button and click listener
+
+commit b3e26ddbfa74500841bd83f359a4f6bc63003afc
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 23:04:11 2026 +0000
+
+    Prevent duplicate event submissions and reset form after successful save
+
+commit 36d6593ed90fd999e8f68f3c35df87eb4bdad14d
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 22:47:41 2026 +0000
+
+    administrator event creation and Firebase storage
+
+commit e0e3fbe1215552d47e365fafd11c8e9cf56245bf
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 22:28:27 2026 +0000
+
+    event form input retrieval and validation
+
+commit cce85580ede6bd6d104ade5da66ce548b8eb0512
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 22:19:23 2026 +0000
+
+    connected event form inputs and implemented back nav
+
+commit 961301ff5d0eda755638011a890fb5c8562519fb
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 22:08:35 2026 +0000
+
+    administrator event creation form layout
+
+commit b2436314f6a4ea8f17927bfa2e70fd397d287fc5
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 22:04:05 2026 +0000
+
+    AddEventActivity and implement administrator navigation
+
+commit 5624631fd2840291312430201a445d40e04d69ac
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 21:54:09 2026 +0000
+
+    calendar event details navigation
+
+commit 33dabfde018f7832292fed6e04797eb660ddfe01
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 21:39:58 2026 +0000
+
+    selected date filtering
+
+commit 681234f8afb1856214cfd2458168fc2bd13c40fd
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 21:21:37 2026 +0000
+
+    Retrieve and display Firebase events in calendar
+
+commit 1939c6caf9505ce420fb872d3d4e4321253ef30a
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 20:42:39 2026 +0000
+
+    calendar interface and navigation
+
+commit bb3c258ffb8e8efe20cc68e35a73840042381975
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 20:06:06 2026 +0000
+
+    nearby event filtering using location distance and fix event details activity declaration in manifest
+
+commit 7e8c94b9bfcedaeab61f1063cab8000db33f225b
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 19:20:39 2026 +0000
+
+    GPS location retrieval and map camera reset
+
+commit 71b2f5bb061031e7437059b07fab93d73af285b9
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 18:56:05 2026 +0000
+
+    map filter interface and all events reset
+
+commit 63710d42f13ab231aeae633c485ceaf75bf68748
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Dec 4 18:40:38 2026 +0000
+
+    Event details navigation from map markers
+
+commit 538936e1ad5ac07918031f152f11d6f54c13a1ce
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Wed Dec 2 22:53:46 2026 +0000
+
+    Implemented Google maps and Firebase event markers
+
+commit ccf2358098370a28ec9c874a2e5bc766c2784b4c
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Wed Dec 2 21:10:51 2026 +0000
+
+    Implemented dynamic event category filtering
+
+commit bc7670db0fc6ed452cc90dfdf0c244f5085b69f0
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Wed Dec 2 20:39:32 2026 +0000
+
+    Organised project, implemented community event listing and details
+
+commit 036ca7630da65f6948057f762f09d03129231833
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Mon Nov 30 18:48:43 2026 +0000
+
+    Implement role-based authentication, user and admin dashboard navigation, and logout functionality
+
+commit 21ff3b4096e53d64ae0fc2a7661b3f2894739c2c
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Nov 27 10:25:17 2026 +0000
+
+    Implement user registration with input validation, Firebase Authentication and Realtime Database profile storage
+
+commit d785348aa202a6ec15582b2c45773afa3f47a283
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Fri Nov 27 03:33:01 2026 +0000
+
+    Implement login interface, input validation and Firebase email/password authentication
+
+commit ce33f19eaa82adb0d148f7d403e558a2d46a8aa1
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Thu Nov 26 20:06:19 2026 +0000
+
+    Connect Firebase and configure Authentication and Realtime Database SDKs
+
+commit 05a1a2b39b30f8ee6d1c5bd36fdd6b2b7e40e5f3
+Author: Gabriela <B00159019@mytudublin.ie>
+Date:   Thu Nov 26 16:38:03 2026 +0000
+
+    Initial Android Studio project setup

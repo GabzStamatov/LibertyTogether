@@ -233,7 +233,7 @@ public class EventDetailsActivity extends AppCompatActivity {
             accessibility.setText("Accessibility: Not specified");
         }
 
-// Convert event dates for calendar
+        // Convert event dates for calendar
         reminderButton.setOnClickListener(v -> {
 
             SimpleDateFormat dateFormat = new SimpleDateFormat(
@@ -253,14 +253,14 @@ public class EventDetailsActivity extends AppCompatActivity {
                         bundle.getString("end")
                 ).getTime();
 
-// Validate event time
+                // Validate event time
                 if (endTime <= startTime) {
                     Toast.makeText(this, "Invalid event time",
                             Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-// Open calendar with event information
+                // Open calendar with event information
                 Intent intent = new Intent(Intent.ACTION_INSERT);
 
                 intent.setData(CalendarContract.Events.CONTENT_URI);

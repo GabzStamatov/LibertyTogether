@@ -90,7 +90,7 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
-// Create a new Firebase account
+            // Create a new Firebase account
             auth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
 
